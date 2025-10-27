@@ -1,0 +1,261 @@
+/// components/navbar.tsx
+import Link from "next/link";
+import Button from "./button";
+import { useState } from "react";
+
+const Navbar = () => {
+const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+const navItems = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Product", href: "/products" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "Contact", href: "/contact" },
+];
+
+return (
+  <nav className="bg-white shadow-lg">
+    <div className="max-w-6xl mx-auto px-4">
+      <div className="flex justify-between">
+        <div className="flex space-x-7">
+          {navItems.map((item) => (
+            <Link href={item.href} key={item.name}>
+              <a className="py-4 px-2 text-blue-500 font-semibold hover:text-blue-800">
+                {item.name}
+              </a>
+            </Link>
+          ))}
+        </div>
+        <div className="hidden md:flex items-center space-x-3">
+          <Link href="https://papersai-91423128057.us-east1.run.app/" target="_blank" rel="noreferrer">
+            <Button>Launch App</Button>
+          </Link>
+        </div>
+        <div className="md:hidden flex items-center">
+          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            {mobileMenuOpen ? "Close" : "Menu"}
+          </button>
+        </div>
+      </div>
+    </div>
+    {mobileMenuOpen && (
+      <div className="md:hidden">
+        <div className="px-2 pt-2 pb-3 space-y-1">
+          {navItems.map((item) => (
+            <Link href={item.href} key={item.name}>
+              <a className="block py-2 px-3 text-blue-500 rounded hover:bg-blue-500 hover:text-white">
+                {item.name}
+              </a>
+            </Link>
+          ))}
+          <Link href="https://papersai-91423128057.us-east1.run.app/" target="_blank" rel="noreferrer" onClick={() => setMobileMenuOpen(false)}>
+            <Button className="w-full">Launch App</Button>
+          </Link>
+        </div>
+      </div>
+    )}
+  </nav>
+);
+};
+
+export default Navbar;
+
+// components/footer.tsx
+import Link from "next/link";
+
+const Footer = () => {
+return (
+  <footer className="bg-white">
+    <div className="max-w-6xl mx-auto px-4 py-8 flex flex-wrap justify-between">
+      <div className="flex flex-col space-y-4">
+        <div className="text-sm font-medium">Product</div>
+        <nav className="flex flex-col space-y-2">
+          <Link href="/products" className="text-sm text-muted-foreground hover:text-primary">
+            Papers AI
+          </Link>
+          <Link href="/products#how-it-works" className="text-sm text-muted-foreground hover:text-primary">
+            How it Works
+          </Link>
+          <Link href="/products#demo" className="text-sm text-muted-foreground hover:text-primary">
+            Demo Video
+          </Link>
+          <Link href="/pricing" className="text-sm text-muted-foreground hover:text-primary">
+            Pricing
+          </Link>
+          <Link href="/guides" className="text-sm text-muted-foreground hover:text-primary">
+            Guides
+          </Link>
+          <Link href="/products/next" className="text-sm text-muted-foreground hover:text-primary">
+            Coming Soon
+          </Link>
+        </nav>
+      </div>
+      <div className="flex flex-col space-y-4">
+        <div className="text-sm font-medium">Resources</div>
+        <nav className="flex flex-col space-y-2">
+          <Link href="/guides" className="text-sm text-muted-foreground hover:text-primary">
+            Documentation
+          </Link>
+          <Link href="/support" className="text-sm text-muted-foreground hover:text-primary">
+            Support Center
+          </Link>
+        </nav>
+      </div>
+      {/* Other columns here */}
+    </div>
+  </footer>
+);
+};
+
+export default Footer;
+
+// app/page.tsx
+import Link from "next/link";
+import Button from "./button";
+import Image from "next/image";
+
+const Home = () => {
+return (
+  <div className="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div className="text-center">
+      <Image src="/logo.png" alt="Papers AI Logo" width={100} height={100} />
+      <h1 className="text-4xl font-bold mb-4">Welcome to Papers AI</h1>
+      <p className="text-lg mb-8">Removing Labor from Research. Automate literature reviews, extract citations, and get grounded answers across your papers with Papers AI.</p>
+      <div className="flex flex-col gap-2 min-[400px]:flex-row">
+        <Link href="/products" target="_blank" rel="noreferrer">
+          <Button className="px-8">
+            Explore Product
+          </Button>
+        </Link>
+        <Link href="/contact">
+          <Button variant="outline" className="px-8 bg-transparent">
+            Contact Us
+          </Button>
+        </Link>
+      </div>
+    </div>
+  </div>
+);
+};
+
+export default Home;
+
+// app/pricing/page.tsx
+import Link from "next/link";
+import Button from "./button";
+import Check from "./check";
+
+const Pricing = () => {
+return (
+  <div className="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div className="text-center">
+      <h1 className="text-4xl font-bold mb-4">Pricing Plans</h1>
+      <div className="flex flex-col md:flex-row gap-8">
+        {/* Starter Plan */}
+        <div className="bg-white p-8 rounded shadow">
+          <h2 className="text-2xl font-bold mb-4">Starter</h2>
+          <ul className="space-y-2">
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Process up to 200 documents/month</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Access to Papers AI web app</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Standard support</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Core features</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Basic usage analytics</span></li>
+          </ul>
+          <Link href="https://papersai-91423128057.us-east1.run.app/" target="_blank" rel="noreferrer">
+            <Button className="mt-8 px-8">Launch App</Button>
+          </Link>
+        </div>
+        {/* Professional Plan */}
+        <div className="bg-white p-8 rounded shadow">
+          <h2 className="text-2xl font-bold mb-4">Professional</h2>
+          <ul className="space-y-2">
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Up to 1,000 documents/month</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Advanced research workspace features</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Priority support</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Priority processing queue</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Advanced analytics</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Custom extractors & templates</span></li>
+          </ul>
+          <Link href="https://papersai-91423128057.us-east1.run.app/" target="_blank" rel="noreferrer">
+            <Button className="mt-8 px-8">Launch App</Button>
+          </Link>
+        </div>
+        {/* Enterprise Plan */}
+        <div className="bg-white p-8 rounded shadow">
+          <h2 className="text-2xl font-bold mb-4">Enterprise</h2>
+          <ul className="space-y-2">
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Unlimited documents</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>All app features</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>24/7 dedicated support</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>SLA with dedicated infrastructure</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Enterprise analytics & SSO</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Custom pipelines & private deployments</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>On-premises deployment options</span></li>
+            <li className="flex items-center"><Check className="mr-2 h-4 w-4 text-primary" /><span>Dedicated account manager</span></li>
+          </ul>
+          <Link href="/contact">
+            <Button className="mt-8 px-8">Contact Sales</Button>
+          </Link>
+        </div>
+      </div>
+      <div className="mt-16">
+        <h2 className="text-2xl font-bold mb-4">FAQ</h2>
+        <div className="flex flex-col space-y-4">
+          {/* Q1 */}
+          <div>
+            <h3 className="text-xl font-semibold">What happens if I exceed my monthly document limit?</h3>
+            <p>If you exceed your monthly document limit, you can either purchase additional document credits or upgrade your plan. We’ll notify you at 80% usage so you can plan ahead.</p>
+          </div>
+          {/* Q2 */}
+          <div>
+            <h3 className="text-xl font-semibold">How do I get started?</h3>
+            <p>Sign up for a plan and start using Papers AI today.</p>
+          </div>
+          {/* Q3 */}
+          <div>
+            <h3 className="text-xl font-semibold">Do you offer a free trial?</h3>
+            <p>Yes, we offer a 14-day free trial with a set number of document credits so you can evaluate Papers AI before committing.</p>
+          </div>
+          {/* Other FAQ entries here */}
+        </div>
+      </div>
+    </div>
+  </div>
+);
+};
+
+export default Pricing;
+
+// app/about/page.tsx
+import Link from "next/link";
+
+const About = () => {
+return (
+  <div className="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div className="text-center">
+      <h1 className="text-4xl font-bold mb-4">Our Story</h1>
+      <p className="text-lg mb-8">We started Papers AI with a vision to build web applications that automate research tasks.</p>
+      <p className="text-lg mb-8">Today, our flagship web app is Papers AI — purpose-built to remove labor from research.</p>
+    </div>
+  </div>
+);
+};
+
+export default About;
+
+// app/privacy-policy/page.tsx
+import Link from "next/link";
+
+const PrivacyPolicy = () => {
+return (
+  <div className="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div className="text-center">
+      <h1 className="text-4xl font-bold mb-4">Privacy Policy</h1>
+      <p className="text-lg mb-8">We collect app usage patterns and metrics to improve our services.</p>
+    </div>
+  </div>
+);
+};
+
+export default PrivacyPolicy;
